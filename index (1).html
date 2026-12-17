@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lineeproduction</title>
+<meta name="claude:search" content="Website organisasi multimedia Lineeproduction. Berisi portofolio karya, profil dan struktur pengurus, informasi rekrutmen, pengumuman, serta panel chat untuk anggota. Tampilan gelap bergaya studio kreatif dengan aksen oranye.">
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--tx:#17171a;--mut:#62626b;--ac:#e8590c;--bd:#e3dfd9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0f12;--card:#18181d;--tx:#f2f1ee;--mut:#a3a3ad;--ac:#ff7a2f;--bd:#2a2a31;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0f12;--card:#18181d;--tx:#f2f1ee;--mut:#a3a3ad;--ac:#ff7a2f;--bd:#2a2a31;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--bd)}
+nav b{letter-spacing:.5px}nav b span{color:var(--ac)}
+nav div{display:flex;gap:16px;overflow-x:auto;font-size:14px}
+nav a{text-decoration:none;color:var(--mut);white-space:nowrap}nav a:hover{color:var(--ac)}
+section{max-width:1000px;margin:0 auto;padding:56px 20px}
+.hero{padding-top:80px}
+.hero h1{font-size:clamp(34px,8vw,64px);line-height:1.05;margin:0 0 14px}
+.hero h1 span{color:var(--ac)}
+.hero p{color:var(--mut);max-width:560px;margin:0 0 24px}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:15px}
+h2{font-size:28px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{aspect-ratio:4/3;border-radius:14px;display:flex;align-items:flex-end;padding:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--ac),#6a1b9a)}
+.tile:nth-child(2n){background:linear-gradient(135deg,#0b7285,#364fc7)}
+.tile:nth-child(3n){background:linear-gradient(135deg,#2b8a3e,#0b7285)}
+.tile small{display:block;font-weight:400;opacity:.85}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.card h3{margin:0 0 2px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:14px}
+.role{color:var(--ac);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.list{display:grid;gap:12px}
+footer{text-align:center;color:var(--mut);padding:30px 20px 90px;border-top:1px solid var(--bd);font-size:14px}
+#chatBtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+:root{--gray:#e4e6eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gray:#303030}}
+:root[data-theme="dark"]{--gray:#303030}
+#chat{position:fixed;right:18px;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:400px;max-width:calc(100vw - 36px);height:min(560px,72vh);background:var(--bg);border:1px solid var(--bd);border-radius:18px;display:none;flex-direction:column;z-index:9;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#chat.open{display:flex}
+#chat header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-weight:700;border-bottom:1px solid var(--bd);background:var(--card)}
+#close{background:none;border:0;color:var(--tx);font-size:20px;cursor:pointer;line-height:1;padding:4px 8px}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
+.note{color:var(--mut);font-size:13px;text-align:center;margin:auto 0}
+.ts{text-align:center;color:var(--mut);font-size:12px;margin:10px 0 4px}
+.r{display:flex;align-items:flex-end;gap:8px}
+.r.me{justify-content:flex-end}
+.av{width:30px;height:30px;border-radius:50%;flex:none;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.col{max-width:75%;display:flex;flex-direction:column}
+.col b{font-size:11px;color:var(--mut);margin:6px 0 2px 12px;font-weight:600}
+.bub{background:var(--gray);color:var(--tx);padding:8px 14px;border-radius:18px;font-size:15px;line-height:1.35;word-break:break-word;white-space:pre-wrap}
+.r.me .bub{background:linear-gradient(135deg,#8a2be2,#2f6bff);color:#fff}
+#chat .row{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--bd);flex-wrap:wrap;background:var(--card)}
+#chat input{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:0;background:var(--gray);color:var(--tx);font:inherit;font-size:16px}
+#nick{flex-basis:100%}
+#send{width:42px;height:42px;padding:0;border-radius:50%;flex:none}
+@media (max-width:600px){#chat{inset:0;width:100%;max-width:none;height:100dvh;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px)}body.chat-open{overflow:hidden}body.chat-open #chatBtn{display:none}}
+</style>
+</head>
+<body>
+<nav><b>LINEE<span>PRODUCTION</span></b><div><a href="#portofolio">Portofolio</a><a href="#profil">Profil</a><a href="#rekrutmen">Rekrutmen</a><a href="#info">Info</a></div></nav>
+
+<section class="hero">
+<h1>Kami bikin <span>karya</span> yang bercerita.</h1>
+<p>Lineeproduction adalah organisasi multimedia: foto, video, desain, dan kreativitas dalam satu tim.</p>
+<a class="btn" href="#portofolio">Lihat karya</a>
+</section>
+
+<section id="portofolio">
+<h2>Portofolio</h2><p class="sub">Contoh tampilan galeri. Karya asli bisa diganti nanti.</p>
+<div class="grid">
+<div class="tile"><div>Karya 1<small>Video</small></div></div>
+<div class="tile"><div>Karya 2<small>Fotografi</small></div></div>
+<div class="tile"><div>Karya 3<small>Desain grafis</small></div></div>
+<div class="tile"><div>Karya 4<small>Video</small></div></div>
+<div class="tile"><div>Karya 5<small>Fotografi</small></div></div>
+<div class="tile"><div>Karya 6<small>Desain grafis</small></div></div>
+</div>
+</section>
+
+<section id="profil">
+<h2>Profil & Pengurus</h2><p class="sub">Orang-orang di balik Lineeproduction.</p>
+<div class="grid">
+<div class="card"><div class="role">Ketua</div><h3>Abdul Qodir Jaelani</h3></div>
+<div class="card"><div class="role">Wakil Ketua</div><h3>Naouval Aulia Faqih</h3></div>
+<div class="card"><div class="role">Sekretaris</div><h3>M. Aufannajib</h3></div>
+<div class="card"><div class="role">Bendahara</div><h3>Much. Allamuddin Fawwaz</h3></div>
+<div class="card"><div class="role">Aset</div><h3>Fahrie Bintana</h3></div>
+</div>
+</section>
+
+<section id="rekrutmen">
+<h2>Rekrutmen</h2><p class="sub">Tertarik gabung? Info pendaftaran akan diumumkan di sini.</p>
+<div class="card"><h3>Open Recruitment</h3><p>Tanggal, syarat, dan formulir pendaftaran menyusul. Pantau terus halaman ini.</p></div>
+</section>
+
+<section id="info">
+<h2>Info & Pengumuman</h2><p class="sub">Contoh format pengumuman.</p>
+<div class="list">
+<div class="card"><h3>Judul pengumuman</h3><p>Isi singkat pengumuman atau kegiatan organisasi.</p></div>
+<div class="card"><h3>Kegiatan berikutnya</h3><p>Tanggal dan detail kegiatan akan ditulis di sini.</p></div>
+</div>
+</section>
+
+<footer>© Lineeproduction</footer>
+
+<button class="btn" id="chatBtn">💬 Chat</button>
+<div id="chat" role="dialog" aria-label="Panel chat">
+<header><span>💬 Chat Lineeproduction</span><button id="close" aria-label="Tutup chat">✕</button></header>
+<div id="msgs"><p class="note">Memuat chat…</p></div>
+<div class="row">
+<input id="nick" placeholder="Nama kamu" maxlength="30">
+<input id="txt" placeholder="Tulis pesan…" maxlength="300" autocomplete="off">
+<button class="btn" id="send" aria-label="Kirim">➤</button>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+var SUPABASE_URL='https://veenehhtxtegnaxlkjlh.supabase.co';
+var SUPABASE_KEY='sb_publishable_a5QeGktLb66JRNQhJyacfQ_nFF5zWBP';
+var chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),
+nick=document.getElementById('nick'),txt=document.getElementById('txt'),send=document.getElementById('send'),list=[],sb=null;
+try{nick.value=localStorage.getItem('linee-nick')||''}catch(e){}
+function setOpen(o){chat.classList.toggle('open',o);document.body.classList.toggle('chat-open',o);if(o)msgs.scrollTop=msgs.scrollHeight}
+document.getElementById('chatBtn').onclick=function(){setOpen(!chat.classList.contains('open'))};
+document.getElementById('close').onclick=function(){setOpen(false)};
+nick.addEventListener('input',function(){if(list.length)render()});
+function note(t){msgs.textContent='';var p=document.createElement('p');p.className='note';p.textContent=t;msgs.appendChild(p)}
+function hue(n){var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))%360;return h}
+function render(){
+ msgs.textContent='';
+ if(!list.length){note('Belum ada pesan. Mulai obrolan!');return}
+ var me0=nick.value.trim().toLowerCase(),last=0,lastName='';
+ list.forEach(function(m){
+  var t=new Date(m.created_at),ms=t.getTime();
+  if(!last||ms-last>600000){
+   var ts=document.createElement('div');ts.className='ts';
+   try{ts.textContent=t.toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){}
+   msgs.appendChild(ts);lastName=''}
+  last=ms;
+  var name=String(m.name||'Anonim'),me=!!me0&&me0===name.toLowerCase();
+  var r=document.createElement('div');r.className='r'+(me?' me':'');
+  if(!me){var av=document.createElement('div');av.className='av';av.textContent=name.charAt(0).toUpperCase();av.style.background='hsl('+hue(name)+',55%,45%)';r.appendChild(av)}
+  var col=document.createElement('div');col.className='col';
+  if(!me&&name!==lastName){var b=document.createElement('b');b.textContent=name;col.appendChild(b)}
+  var bub=document.createElement('div');bub.className='bub';bub.textContent=m.body||'';
+  col.appendChild(bub);r.appendChild(col);msgs.appendChild(r);lastName=name});
+ msgs.scrollTop=msgs.scrollHeight}
+try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){note('Chat tidak bisa dimuat.')}
+if(sb){
+ sb.from('chat_messages').select('id,name,body,created_at').order('created_at',{ascending:false}).limit(100)
+  .then(function(r){
+   if(r.error){note('Chat tidak bisa dimuat.');return}
+   list=r.data.reverse();render();
+   sb.channel('chat-linee').on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},function(p){
+    if(list.some(function(x){return x.id===p.new.id}))return;
+    list.push(p.new);if(list.length>100)list.shift();render()}).subscribe();
+  });
+}
+function kirim(){
+ var t=txt.value.trim(),n=nick.value.trim();
+ if(!sb||!t||!n)return;
+ try{localStorage.setItem('linee-nick',n)}catch(e){}
+ send.disabled=true;
+ sb.from('chat_messages').insert({name:n,body:t}).then(function(r){
+  send.disabled=false;
+  if(!r.error)txt.value=''});
+}
+send.onclick=kirim;
+txt.addEventListener('keydown',function(e){if(e.key==='Enter')kirim()});
+})();
+</script>
+</body>
+</html>
